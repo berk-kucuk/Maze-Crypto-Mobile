@@ -26,7 +26,8 @@ import kotlin.math.abs
  * ignored: that is almost always two different tokens sharing a ticker.
  */
 class MarketService(private val settings: Settings, private val cache: Cache) {
-    val http = Http(allowedHosts(), if (settings.proxyEnabled) settings.proxyUrl else null)
+    // Decided on the first request, off the main thread (see Settings.effectiveProxy).
+    val http = Http(allowedHosts(), proxySource = { settings.effectiveProxy() })
     /** Wallet lookups share the same HTTP layer: allow-list, proxy and per-host spacing. */
     val wallets = WalletService(http, cache)
     private val exchanges: List<Exchange> = settings.exchanges.mapNotNull { EXCHANGES[it]?.invoke() }

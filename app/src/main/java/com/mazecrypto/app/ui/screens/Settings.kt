@@ -169,6 +169,9 @@ fun SettingsScreen(nav: Nav) {
                     if (v && runCatching { Http.parseProxy(proxyUrl) }.isFailure) proxyState = t("set.invalid", "err" to proxyUrl)
                     else Maze.updateSettings { it.copy(proxyEnabled = v, proxyUrl = proxyUrl) }
                 }
+                SwitchRow(t("m.set.proxy_auto"), s.proxyAutoTor) { v ->
+                    Maze.updateSettings { it.copy(proxyAutoTor = v) }
+                }
                 Field(proxyUrl, { proxyUrl = it }, t("set.proxy_url"), supporting = t("m.set.proxy_help"))
                 Gap(8)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

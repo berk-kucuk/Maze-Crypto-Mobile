@@ -71,6 +71,7 @@
  "m.set.exchanges_help": "Prices come from the first ticked exchange that lists the pair (expert mode sets the order); CoinGecko and exchange rates fill the gaps.",
  "m.set.no_exchange": "No exchange selected — prices will come from CoinGecko only.",
  "m.set.notify": "Notifications for alerts",
+ "m.set.proxy_auto": "Without a proxy set, use Tor automatically when it is running on this phone (Orbot)",
  "m.set.proxy_help": "Use socks5h:// so DNS goes through the proxy too. Orbot's default is socks5h://127.0.0.1:9050.",
  "m.set.expert_unlocks": "Expert adds: Insights, RSI/MACD and more averages on the chart, market-cap and source details, every alert type, exchange priority, the Tor/SOCKS5 proxy, import/export and the yearly realised P/L report.",
  "m.set.rerun_q": "Show the setup again now? Your data is kept.",

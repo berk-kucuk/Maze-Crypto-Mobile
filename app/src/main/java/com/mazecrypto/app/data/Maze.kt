@@ -411,6 +411,7 @@ object Maze {
         _settings.value = new
         I18n.setLanguage(new.language)
         val rebuild = old.exchanges != new.exchanges || old.proxyEnabled != new.proxyEnabled ||
+            old.proxyAutoTor != new.proxyAutoTor || old.torHost != new.torHost || old.torPort != new.torPort ||
             old.proxyUrl != new.proxyUrl || old.fiat != new.fiat || old.secondaryFiat != new.secondaryFiat
         if (rebuild) {
             service = null

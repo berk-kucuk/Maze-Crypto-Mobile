@@ -44,6 +44,9 @@ class Http(
     private val proxyUrl: String? = null,
     private val timeoutMs: Int = 10_000,
     private val retries: Int = 2,
+    /** Decides the proxy on first use instead (it may probe a socket, which
+     *  must not happen on the main thread). Wins over [proxyUrl]. */
+    private val proxySource: (() -> String?)? = null,
 ) {
     private val allowed = HashMap(allowed)
     private val locks = ConcurrentHashMap<String, Mutex>()
@@ -52,7 +55,9 @@ class Http(
     @Volatile var requests = 0
         private set
 
-    private val proxy: Proxy? = proxyUrl?.let { parseProxy(it) }
+    private val proxy: Proxy? by lazy {
+        (if (proxySource != null) proxySource.invoke() else proxyUrl)?.let { parseProxy(it) }
+    }
 
     private fun host(url: String): String {
         val u = runCatching { URI(url) }.getOrNull()

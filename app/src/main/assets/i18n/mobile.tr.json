@@ -71,6 +71,7 @@
  "m.set.exchanges_help": "Fiyat, pariteyi listeleyen ilk işaretli borsadan gelir (sırayı uzman mod belirler); boşlukları CoinGecko ve döviz kurları doldurur.",
  "m.set.no_exchange": "Borsa seçilmedi — fiyatlar yalnızca CoinGecko'dan gelecek.",
  "m.set.notify": "Uyarılar için bildirim",
+ "m.set.proxy_auto": "Proxy ayarlı değilse, bu telefonda çalışan Tor'u (Orbot) otomatik kullan",
  "m.set.proxy_help": "DNS de proxy üzerinden gitsin diye socks5h:// kullan. Orbot'un varsayılanı socks5h://127.0.0.1:9050.",
  "m.set.expert_unlocks": "Uzman mod ekler: Analiz, grafikte RSI/MACD ve daha fazla ortalama, piyasa değeri ve kaynak ayrıntıları, tüm uyarı türleri, borsa önceliği, Tor/SOCKS5 proxy, içe/dışa aktarma ve yıllık gerçekleşen kâr/zarar raporu.",
  "m.set.rerun_q": "Kurulum şimdi yeniden gösterilsin mi? Verilerin korunur.",

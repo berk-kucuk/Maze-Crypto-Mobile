@@ -29,6 +29,13 @@ data class Settings(
     val accent: String = "champagne",
     val proxyEnabled: Boolean = false,
     val proxyUrl: String = "socks5h://127.0.0.1:9050",
+    /**
+     * With no proxy set: go through Tor when it is running on this phone
+     * (Orbot, or the Tor set for Monero below), else direct (audit CM2, the
+     * mobile side of the desktop's CR1). Every price and address lookup used
+     * to leave from the phone's own IP unless the user had found the setting.
+     */
+    val proxyAutoTor: Boolean = true,
     /** Which change the widgets show: 1h, 24h or 7d. */
     val widgetChange: String = "24h",
     /** Hide money amounts on the portfolio widget (percentages only). */
@@ -53,6 +60,21 @@ data class Settings(
         val byId = watchlist.associateBy { it.id }
         val favs = favorites.mapNotNull { byId[it] }
         return favs.ifEmpty { watchlist.take(6) }
+    }
+
+    /**
+     * The proxy requests go through: the configured one when it is on;
+     * otherwise, with [proxyAutoTor], a Tor found on this phone; else null —
+     * direct. Probes a socket: call off the main thread.
+     */
+    fun effectiveProxy(probe: (String, Int) -> Boolean = ::portOpen): String? {
+        if (proxyEnabled) return proxyUrl
+        if (proxyAutoTor) {
+            for ((host, port) in listOf(torHost to torPort, "127.0.0.1" to 9050).distinct()) {
+                if (probe(host, port)) return "socks5h://$host:$port"
+            }
+        }
+        return null
     }
 
     fun validated(): Settings {
@@ -84,7 +106,8 @@ data class Settings(
         put("refresh_seconds", refreshSeconds); put("background_minutes", backgroundMinutes)
         put("notifications", notifications); put("chart_interval", chartInterval); put("onboarded", onboarded)
         put("expert", expert); put("accent", accent)
-        put("proxy", JSONObject().put("enabled", proxyEnabled).put("url", proxyUrl))
+        put("proxy", JSONObject().put("enabled", proxyEnabled).put("url", proxyUrl)
+            .put("auto_tor", proxyAutoTor))
         put("widget_change", widgetChange); put("widget_private", widgetPrivate)
         put("tor", JSONObject().put("host", torHost).put("port", torPort)); put("monero_node", moneroNode)
         put("hide_amounts", hideAmounts); put("secure_screen", secureScreen); put("monero_mobile_data", moneroMobileData)
@@ -124,6 +147,7 @@ data class Settings(
                 accent = o.optString("accent", d.accent),
                 proxyEnabled = proxy.optBoolean("enabled", false),
                 proxyUrl = proxy.optString("url", d.proxyUrl),
+                proxyAutoTor = proxy.optBoolean("auto_tor", true),
                 widgetChange = o.optString("widget_change", d.widgetChange),
                 widgetPrivate = o.optBoolean("widget_private", false),
                 torHost = o.optJSONObject("tor")?.optString("host", d.torHost) ?: d.torHost,
@@ -157,3 +181,8 @@ data class Settings(
         }
     }
 }
+
+/** Something listening on host:port right now (half a second at most). */
+internal fun portOpen(host: String, port: Int): Boolean = runCatching {
+    java.net.Socket().use { it.connect(java.net.InetSocketAddress(host, port), 500) }
+}.isSuccess
