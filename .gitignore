@@ -31,7 +31,6 @@ dist/
 .DS_Store
 
 # local tooling
-.claude/
 *.log
 
 # secrets that must never be committed
@@ -39,3 +38,7 @@ dist/
 .env.*
 *.pem
 *.p12
+
+# --- Build artifacts, caches and local files ---
+__pycache__/
+*.py[cod]
